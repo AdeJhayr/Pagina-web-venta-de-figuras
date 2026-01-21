@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del Producto</title>
+  <link rel="stylesheet" href="styleP.css">
+</head>
+
+<body>
+
+<a href="Porducto.html" class="boton-volver">⬅ Volver</a>
+
+<main class="detalle-producto">
+
+  <img id="imgProducto" alt="Producto">
+
+  <div class="detalle-info">
+    <h2 id="nombreProducto"></h2>
+    <p id="precioProducto" class="precio"></p>
+
+    <a href="#" class="boton-comprar">🛒 Comprar ahora</a>
+  </div>
+
+</main>
+
+
+<script>
+  document.getElementById("imgProducto").src =
+    localStorage.getItem("productoImagen");
+
+  document.getElementById("nombreProducto").textContent =
+    localStorage.getItem("productoNombre");
+
+  document.getElementById("precioProducto").textContent =
+    localStorage.getItem("productoPrecio");
+</script>
+
+</body>
+</html>
+

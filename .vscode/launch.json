@@ -1,0 +1,11 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Abrir Index.html",
+            "url": "file:///C:/Users/jhayr/Imagenes/Practiva 2/Index.html"
+        }
+    ]
+}

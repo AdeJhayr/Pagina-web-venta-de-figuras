@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figuras Premium | Tienda Oficial</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Música de fondo -->
+<audio id="musicaFondo" autoplay loop>
+  <source src="Evergreem.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio.
+</audio>
+
+<header class="encabezado">
+  <!-- Botón de música a la izquierda -->
+  <button class="boton-musica" onclick="toggleMusica()">🔊</button>
+
+  <h1>Figuras Coleccionables </h1>
+  <p>Calidad • Detalle • Exclusividad</p>
+</header>
+
+<script>
+const musica = document.getElementById("musicaFondo");
+const botonMusica = document.querySelector(".boton-musica");
+
+function toggleMusica() {
+  if (musica.paused) {
+    musica.play();
+    botonMusica.textContent = "🔊";
+  } else {
+    musica.pause();
+    botonMusica.textContent = "🔇";
+  }
+}
+</script>
+
+
+<main>
+
+<!--INICIAR SESIÓN -->
+<section class="seccion">
+  <h2>Inicia sesión para comprar</h2>
+
+  <form class="login">
+    <label for="user">Usuario</label>
+    <input id="user" type="text" placeholder="Ingrese su usuario">
+
+    <label for="pass">Contraseña</label>
+    <input id="pass" type="password" placeholder="Ingrese su contraseña">
+
+    <button type="submit">Iniciar sesión</button>
+  </form>
+</section>
+
+<!-- BOTÓN A PRODUCTOS -->
+<section class="seccion">
+  <h2>Ver catálogo completo</h2>
+
+  <aside class="cta">
+    <p>
+      <strong></strong>
+      Explora nuestro catálogo completo con todas las figuras disponibles.
+    </p>
+    <a class="boton" href="Porducto.html">Ir a Productos</a>
+  </aside>
+</section>
+
+<!--PRODUCTOS DESTACADOS -->
+<section class="seccion">
+  <h2>Productos destacados</h2>
+
+  <div class="productos">
+
+    <div class="producto" data-name="Espía X Familia" data-price="$29.99" data-desc="Figura Pintada a Mano Espía X Familia Yor Forger Anime Regalo EE. UU. Nueva." data-img="Eroge/Eroge 1.webp">
+      <img src="Eroge/Eroge 1.webp" alt="Figura edición limitada">
+      <p class="nombre">Espía X Familia</p>
+      <p class="precio">$29.99</p>
+      <p class="desc">Figura Pintada a Mano Espía X Familia Yor Forger Anime Regalo EE. UU. Nueva.</p>
+    </div>
+
+    <div class="producto" data-name="Naruto" data-price="$24.99" data-desc=" Naruto Shippuden - Naruto Uzumaki - Figura de acción de Jinchuriki." data-img="Anime/Anime 5 .jpg">
+      <img src="Anime/Anime 5 .jpg" alt="Figura decorativa">
+      <p class="nombre">Naruto</p>
+      <p class="precio">$24.99</p>
+      <p class="desc"> Naruto Shippuden - Naruto Uzumaki - Figura de acción de Jinchuriki.</p>
+    </div>
+
+    <div class="producto" data-name="Denji" data-price="$34.99" data-desc="Denji Figura de 11 pulgadas de PVC estatua de anime figuras de acción ." data-img="Anime/Anime 3.jpg">
+      <img src="Anime/Anime 3.jpg" alt="Figura especial">
+      <p class="nombre">Denji</p>
+      <p class="precio">$34.99</p>
+      <p class="desc">Denji Figura de 11 pulgadas de PVC estatua de anime figuras de acción .</p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- Modal para producto -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <div class="modal-body">
+      <img id="modal-img" src="" alt="Producto">
+      <div class="modal-details">
+        <h2 id="modal-name"></h2>
+        <p id="modal-price" class="precio"></p>
+        <p id="modal-desc"></p>
+        <button id="add-to-cart">🛒 Agregar al carrito</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para carrito -->
+<div id="cart-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="cart-close">&times;</span>
+    <div class="modal-body">
+      <div class="cart-items" id="cart-items">
+        <!-- Items del carrito se agregarán aquí -->
+      </div>
+      <div class="cart-summary">
+        <h2>Carrito de Compras</h2>
+        <p id="cart-total">Total: $0.00</p>
+        <button id="pay-now">Pagar ahora</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para formulario de pago -->
+<div id="payment-modal" class="modal">
+  <div class="modal-content payment-modal-content">
+    <span class="close" id="payment-close">&times;</span>
+    <div class="payment-form">
+      <h2>Información de Pago</h2>
+      <form id="payment-form">
+        <label for="card-name">Nombre del Titular</label>
+        <input type="text" id="card-name" required>
+
+        <label for="card-number">Número de Tarjeta (16 dígitos)</label>
+        <input type="text" id="card-number" maxlength="16" required>
+
+        <label for="card-expiry">Fecha de Caducidad (MM/YY)</label>
+        <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" required>
+
+        <label for="card-cvv">CVV (3 dígitos atrás)</label>
+        <input type="text" id="card-cvv" maxlength="3" required>
+
+        <label for="id-number">Número de Identificación (DNI)</label>
+        <input type="text" id="id-number" required>
+
+        <label for="city">Ciudad</label>
+        <input type="text" id="city" required>
+
+        <label for="address">Dirección</label>
+        <input type="text" id="address" required>
+
+        <label for="postal-code">Código Postal</label>
+        <input type="text" id="postal-code" required>
+
+        <button type="button" id="save-payment">Guardar</button>
+        <button type="button" id="confirm-payment" style="display:none;">Confirmar Pago</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Botón flotante del carrito -->
+<button id="floating-cart" class="floating-cart">🛒</button>
+
+<section class="seccion">
+  <h2>Evidencia técnica</h2>
+
+  <p><strong>Escenario elegido:</strong>  
+  El sitio web corresponde a una tienda virtual de figuras coleccionables relacionadas con anime y videojuegos.</p>
+
+  <p><strong>Tipo de usuario objetivo:</strong>  
+  El público objetivo son jóvenes y adultos aficionados al anime, videojuegos y al coleccionismo de figuras.</p>
+
+  <p><strong>Decisiones de arquitectura de la información:</strong>  
+  La información se organizó en secciones claras, incluyendo un menú principal, categorías de productos, listado de productos y una página de detalle para cada artículo, facilitando la navegación del usuario.</p>
+
+  <p><strong>Técnica CSS utilizada para responsive:</strong>  
+  Se empleó CSS Grid y Flexbox junto con media queries para adaptar el diseño a distintos tamaños de pantalla, asegurando una correcta visualización en computadoras, tablets y dispositivos móviles.</p>
+</section>
+
+
+<footer class="pie">
+  <p>© 2026 - Figuras Premium | Arquitectura de la Información</p>
+</footer>
+
+<script>
+// Modal functionality
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modal-img');
+const modalName = document.getElementById('modal-name');
+const modalPrice = document.getElementById('modal-price');
+const modalDesc = document.getElementById('modal-desc');
+const closeBtn = document.querySelector('.close');
+const addToCartBtn = document.getElementById('add-to-cart');
+
+// Carrito
+let cart = [];
+
+// Modal del carrito
+const cartModal = document.getElementById('cart-modal');
+const cartItems = document.getElementById('cart-items');
+const cartTotal = document.getElementById('cart-total');
+const cartClose = document.getElementById('cart-close');
+const payNowBtn = document.getElementById('pay-now');
+const floatingCart = document.getElementById('floating-cart');
+
+// Modal de pago
+const paymentModal = document.getElementById('payment-modal');
+const paymentClose = document.getElementById('payment-close');
+const savePaymentBtn = document.getElementById('save-payment');
+const confirmPaymentBtn = document.getElementById('confirm-payment');
+const paymentForm = document.getElementById('payment-form');
+
+// Product click handlers
+document.querySelectorAll('.producto').forEach(product => {
+  product.addEventListener('click', (e) => {
+    e.preventDefault(); // Prevent link opening
+    const name = product.dataset.name;
+    const price = product.dataset.price;
+    const desc = product.dataset.desc;
+    const img = product.dataset.img;
+
+    modalImg.src = img;
+    modalName.textContent = name;
+    modalPrice.textContent = price;
+    modalDesc.textContent = desc;
+
+    modal.style.display = 'block';
+  });
+});
+
+// Close modal
+closeBtn.addEventListener('click', () => {
+  modal.style.display = 'none';
+});
+
+window.addEventListener('click', (e) => {
+  if (e.target === modal) {
+    modal.style.display = 'none';
+  }
+});
+
+// Add to cart
+addToCartBtn.addEventListener('click', () => {
+  const item = {
+    name: modalName.textContent,
+    price: parseFloat(modalPrice.textContent.replace('$', '')),
+    img: modalImg.src,
+    desc: modalDesc.textContent
+  };
+  cart.push(item);
+  alert('Producto agregado al carrito!');
+  modal.style.display = 'none';
+  updateCartCount(); // Actualizar contador si lo agregamos
+});
+
+// Mostrar carrito
+function showCart() {
+  cartItems.innerHTML = '';
+  let total = 0;
+  cart.forEach((item, index) => {
+    total += item.price;
+    const itemDiv = document.createElement('div');
+    itemDiv.className = 'cart-item';
+    itemDiv.innerHTML = `
+      <img src="${item.img}" alt="${item.name}">
+      <div class="cart-item-details">
+        <h3>${item.name}</h3>
+        <p>${item.price.toFixed(2)}</p>
+        <button class="remove-item" data-index="${index}">Eliminar</button>
+      </div>
+    `;
+    cartItems.appendChild(itemDiv);
+  });
+  cartTotal.textContent = `Total: $${total.toFixed(2)}`;
+  cartModal.style.display = 'block';
+}
+
+// Event listener para botón flotante
+floatingCart.addEventListener('click', showCart);
+
+// Close cart modal
+cartClose.addEventListener('click', () => {
+  cartModal.style.display = 'none';
+});
+
+window.addEventListener('click', (e) => {
+  if (e.target === cartModal) {
+    cartModal.style.display = 'none';
+  }
+});
+
+// Pagar ahora
+payNowBtn.addEventListener('click', () => {
+  cartModal.style.display = 'none';
+  paymentModal.style.display = 'block';
+});
+
+// Close payment modal
+paymentClose.addEventListener('click', () => {
+  paymentModal.style.display = 'none';
+});
+
+window.addEventListener('click', (e) => {
+  if (e.target === paymentModal) {
+    paymentModal.style.display = 'none';
+  }
+});
+
+// Guardar pago
+savePaymentBtn.addEventListener('click', () => {
+  // Limpiar errores previos
+  document.querySelectorAll('.payment-form input').forEach(input => input.classList.remove('error'));
+
+  const cardName = document.getElementById('card-name').value.trim();
+  const cardNumber = document.getElementById('card-number').value.trim();
+  const cardExpiry = document.getElementById('card-expiry').value.trim();
+  const cardCvv = document.getElementById('card-cvv').value.trim();
+  const idNumber = document.getElementById('id-number').value.trim();
+  const city = document.getElementById('city').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const postalCode = document.getElementById('postal-code').value.trim();
+
+  let hasError = false;
+
+  if (!cardName) {
+    document.getElementById('card-name').classList.add('error');
+    hasError = true;
+  }
+  if (!cardNumber || cardNumber.length !== 16 || isNaN(cardNumber)) {
+    document.getElementById('card-number').classList.add('error');
+    hasError = true;
+  }
+  if (!cardExpiry || !/^\d{2}\/\d{2}$/.test(cardExpiry)) {
+    document.getElementById('card-expiry').classList.add('error');
+    hasError = true;
+  }
+  if (!cardCvv || cardCvv.length !== 3 || isNaN(cardCvv)) {
+    document.getElementById('card-cvv').classList.add('error');
+    hasError = true;
+  }
+  if (!idNumber) {
+    document.getElementById('id-number').classList.add('error');
+    hasError = true;
+  }
+  if (!city) {
+    document.getElementById('city').classList.add('error');
+    hasError = true;
+  }
+  if (!address) {
+    document.getElementById('address').classList.add('error');
+    hasError = true;
+  }
+  if (!postalCode) {
+    document.getElementById('postal-code').classList.add('error');
+    hasError = true;
+  }
+
+  if (hasError) {
+    return; // No proceder si hay errores
+  }
+
+  alert('Información guardada correctamente.');
+  savePaymentBtn.style.display = 'none';
+  confirmPaymentBtn.style.display = 'inline-block';
+});
+
+// Confirmar pago
+confirmPaymentBtn.addEventListener('click', () => {
+  alert('Pago procesado. ¡Gracias por tu compra!');
+  cart = [];
+  paymentModal.style.display = 'none';
+  updateCartCount();
+});
+
+// Eliminar item
+cartItems.addEventListener('click', (e) => {
+  if (e.target.classList.contains('remove-item')) {
+    const index = e.target.dataset.index;
+    cart.splice(index, 1);
+    showCart();
+    updateCartCount();
+  }
+});
+
+// Actualizar contador en botón flotante (opcional)
+function updateCartCount() {
+  const count = cart.length;
+  floatingCart.textContent = count > 0 ? `🛒 (${count})` : '🛒';
+}
+
+// Floating cart button scroll
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 200) { // Show after scrolling 200px
+    floatingCart.style.display = 'block';
+  } else {
+    floatingCart.style.display = 'none';
+  }
+});
+
+// Initially hide
+floatingCart.style.display = 'none';
+</script>
+
+</body>
+</html>
